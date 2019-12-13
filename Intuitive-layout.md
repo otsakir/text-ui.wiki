@@ -64,9 +64,9 @@ Once falling and splashing is done (we're talking about a point), the fluid shou
 
 In general, rigids will fall until a rigid surface is found in their way. Instead of falling like the liquids do, they fall as a line. So, we still enumerate the blocks (their right sides). We will worry about only those that are to the left. We check the top of the moving line against the bottom coords of the checked block. And the bottom of the moving line against the top coords of the checked block. We eliminite those that are for sure out of the way. We work from nearest to fartherst. If any collision is found we got a settling point. We move the block right over the settling line. We now that there are no obstables. If there are any objects over the moved block they should be re-evaluated.They need to fall too. From nearest to farthest.  
 
-### Moving and contacts
+### Moving and Contacting
 
-When things fall, they `move`. When that happens we need to re-evaluate stuff. We need to keep track which blocks are in contact. Contact contains a pair of two blocks. 
+When things fall, they `move`. When that happens we need to re-evaluate stuff. We need to keep track which blocks are in contact. After the final location of the block has been determined (and we've affirmed that the path is free to make the move) the area is checked for contacts. the algorithm checks the sides of the moved block. Tries to find sides of other blocks. For the bottom side of the moved block we search for top sides of the resident blocks. 
 
  
 

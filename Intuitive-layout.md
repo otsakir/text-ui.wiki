@@ -40,12 +40,41 @@ rootArea.place(chatBlock)
 
 ## Implementation
 
-### Area object
+### Structures (classes)
 
+Area
 {
+	x0,y0  // coordinates inside parent area
+	width
+	height
 	blocks: []
 	place(Block)
+		
+	// each placed component registers its sides to the following arrays, sorted.
+	topSides: []
+	rightSides: []
+	bottomSides: []
+	leftSides: []
 }
+
+Block
+{
+	create(x0,y0,width,height)
+	topSide, rightSide, bottomSide, leftSide
+}
+
+/*
+	The order of the points of the Side is important. While moving from point 1
+	to 2, to the left is the external of the block and to the right is the 
+	internal area of the block. 
+*/
+Side 
+{
+	x1,y1
+	x2,y2
+}
+
+
 
 ### Falling algorithm (liquids)
 
@@ -72,3 +101,4 @@ When things fall, they `move`. When that happens we need to re-evaluate stuff. W
 
 
  
+
